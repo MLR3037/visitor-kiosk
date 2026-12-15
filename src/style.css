@@ -1,0 +1,33 @@
+:root { font-family: system-ui, sans-serif; color: #233039; background: #edf4f3; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+.card { background: white; border-radius: 1.5rem; padding: 2rem; width: min(100%, 38rem); box-shadow: 0 .4rem 2rem #143c321b; }
+h1 { margin: .4rem 0 1rem; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+p { line-height: 1.5; }
+.brand { color: #277b68; font-size: 1.1rem; font-weight: 800; letter-spacing: .2em; }
+button, input, select { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: .7rem; background: #236d5c; color: white; min-height: 3.5rem; padding: .8rem 1rem; font-weight: 700; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secondary { background: #e4f1ed; color: #205849; }
+.actions, form { display: grid; gap: .9rem; }
+label { display: grid; gap: .35rem; font-weight: 650; }
+input, select { width: 100%; min-height: 3.2rem; border: 1px solid #879c96; border-radius: .5rem; padding: .65rem; background: white; color: #233039; }
+:focus-visible { outline: 3px solid #c47b19; outline-offset: 3px; }
+.back { margin-top: 1rem; color: #236d5c; background: transparent; padding-left: 0; }
+.error { background: #fff0ef; color: #982f20; padding: .8rem; border-radius: .5rem; }
+.notice { background: #e4f1ed; padding: .8rem; border-radius: .5rem; }
+.photo-capture { display: grid; gap: .6rem; }
+.photo-capture h2, .photo-capture p { margin: 0; }
+.photo-preview { width: min(100%, 16rem); aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; background: #edf4f3; }
+.badge { display: none; }
+@media print {
+  @page { margin: 3mm; }
+  body { display: block; min-height: 0; padding: 0; background: white; }
+  .screen { display: none; }
+  .badge { display: block; color: black; font-family: Arial, sans-serif; text-align: center; }
+  .badge-brand { font-size: 17pt; font-weight: 800; letter-spacing: .15em; }
+  .badge-photo { display: block; width: 20mm; height: 20mm; object-fit: cover; margin: 1mm auto; }
+  .badge-type { font-size: 12pt; margin-top: 2mm; }
+  .badge-name { font-size: 20pt; font-weight: 700; overflow-wrap: anywhere; margin: 2mm 0; }
+  .badge-date { font-size: 11pt; }
+}

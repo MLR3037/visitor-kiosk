@@ -1,0 +1,48 @@
+name: Deploy kiosk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_TENANT_ID: ${{ vars.VITE_TENANT_ID }}
+          VITE_CLIENT_ID: ${{ vars.VITE_CLIENT_ID }}
+          VITE_FLOW_REGISTER: ${{ vars.VITE_FLOW_REGISTER }}
+          VITE_FLOW_PROVIDER_CHECKIN: ${{ vars.VITE_FLOW_PROVIDER_CHECKIN }}
+          VITE_FLOW_VISITOR_CHECKIN: ${{ vars.VITE_FLOW_VISITOR_CHECKIN }}
+          VITE_FLOW_PROVIDER_CHECKOUT: ${{ vars.VITE_FLOW_PROVIDER_CHECKOUT }}
+          VITE_FLOW_VISITOR_CHECKOUT: ${{ vars.VITE_FLOW_VISITOR_CHECKOUT }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

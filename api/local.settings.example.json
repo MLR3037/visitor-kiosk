@@ -1,0 +1,16 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "TENANT_ID": "",
+    "API_AUDIENCE": "",
+    "KIOSK_ACCOUNT_OBJECT_IDS": "",
+    "SITE_ID": "",
+    "PROVIDERS_LIST_ID": "",
+    "VISITS_LIST_ID": "",
+    "PIN_HMAC_KEY": "",
+    "RATE_LIMIT_TABLE_URL": "",
+    "TIME_ZONE": "America/Denver"
+  }
+}
