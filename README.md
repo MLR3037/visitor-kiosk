@@ -16,9 +16,9 @@ acceptance all require work or verification before production.
 - Visitors and providers take a required photo for their badge. The website keeps
   the photo only in page memory, doesn't send it to the flows, and clears it on
   completion, cancellation or inactivity. The OS or printer may retain print jobs.
-- The badge is printed through the iPad print dialog, with the supplied Evoke
-  logo, check-in date, and a grayscale photo. Printing failure does not undo
-  check-in.
+- The black-and-white badge is printed through the iPad print dialog, with the
+  supplied Evoke logo, check-in date, and a grayscale photo. Printing failure
+  does not undo check-in.
 - Checkout uses a visitor name or provider PIN. Zero or multiple matching visits
   require front-desk assistance rather than choosing an ambiguous record.
 - Attendance is maintained in the SharePoint **Visitor Visits** list; provider
@@ -131,10 +131,9 @@ on the shared device; Jamf is not a substitute for account permissions.
 Camera access requires HTTPS (or localhost during development). Verify permission,
 capture, retake, camera-denied behavior, badge photo layout and clearing. Confirm
 the Brother QL-820NWBc AirPrint queue, actual badge stock and dimensions, and
-printing retry. The badge layout targets the 62 mm DK-2251 continuous roll;
-verify the selected paper size and two-color mode on the actual iPad and printer,
-including whether the red heading prints red. Review your organization's notice
-and consent requirements.
+printing retry. The badge layout targets the 62 mm DK-2251 continuous roll.
+Verify the selected paper size and black-and-white output on the actual iPad
+and printer. Review your organization's notice and consent requirements.
 
 ## Attendance and corrections
 

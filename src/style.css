@@ -25,13 +25,13 @@ input, select { width: 100%; min-height: 3.2rem; border: 1px solid #879c96; bord
   body { display: block; min-height: 0; padding: 0; background: white; }
   .screen { display: none; }
   .badge { display: block; width: 100%; max-width: 68mm; margin: 0 auto; color: black; font-family: Arial, sans-serif; break-inside: avoid; }
-  .badge-type { color: #f00; border-bottom: .6mm solid black; text-align: center; font-size: 24pt; font-weight: 800; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .badge-type { color: black; border-bottom: .6mm solid black; text-align: center; font-size: 24pt; font-weight: 800; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
   .badge-type-long { font-size: 14pt; }
   .badge-name { margin: 2mm 0; font-size: 20pt; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
   .badge-name-long { font-size: 13pt; }
   .badge-details { display: grid; grid-template-columns: minmax(0, 1fr) 23mm; gap: 3mm; align-items: end; }
   .badge-info { min-width: 0; }
   .badge-date { font-size: 14pt; font-weight: 700; white-space: nowrap; }
-  .badge-logo { display: block; width: 100%; max-height: 16mm; object-fit: contain; object-position: left bottom; margin-top: 2mm; }
+  .badge-logo { display: block; width: 100%; max-height: 16mm; object-fit: contain; object-position: left bottom; margin-top: 2mm; filter: grayscale(100%); }
   .badge-photo { display: block; width: 23mm; height: 25mm; object-fit: cover; border: .3mm solid black; filter: grayscale(100%); }
 }
