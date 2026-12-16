@@ -33,5 +33,5 @@ input, select { width: 100%; min-height: 3.2rem; border: 1px solid #879c96; bord
   .badge-info { min-width: 0; }
   .badge-date { font-size: 14pt; font-weight: 700; white-space: nowrap; }
   .badge-logo { display: block; width: 100%; max-height: 16mm; object-fit: contain; object-position: left bottom; margin-top: 2mm; }
-  .badge-photo { display: block; width: 23mm; height: 25mm; object-fit: cover; border: .3mm solid black; }
+  .badge-photo { display: block; width: 23mm; height: 25mm; object-fit: cover; border: .3mm solid black; filter: grayscale(100%); }
 }

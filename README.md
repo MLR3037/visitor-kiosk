@@ -17,7 +17,8 @@ acceptance all require work or verification before production.
   the photo only in page memory, doesn't send it to the flows, and clears it on
   completion, cancellation or inactivity. The OS or printer may retain print jobs.
 - The badge is printed through the iPad print dialog, with the supplied Evoke
-  logo, check-in date, and photo. Printing failure does not undo check-in.
+  logo, check-in date, and a grayscale photo. Printing failure does not undo
+  check-in.
 - Checkout uses a visitor name or provider PIN. Zero or multiple matching visits
   require front-desk assistance rather than choosing an ambiguous record.
 - Attendance is maintained in the SharePoint **Visitor Visits** list; provider
