@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import logo from './assets/evoke-logo.png';
 
 const reasons = ['Tour', 'Interview', 'Observation', 'Meeting', 'Maintenance', 'Other'];
 
@@ -221,6 +222,16 @@ export default function App({ api, onSwitchAccount }) {
       {page === 'done' && <><p>You have checked out.</p><button onClick={() => go('home')}>Done</button></>}
       {page !== 'home' && page !== 'badge' && page !== 'done' && <button className="back" disabled={busy} onClick={() => go('home')}>Cancel and return to welcome</button>}
     </main>
-    {badge && <div className="badge"><div className="badge-brand">EVOKE</div>{photo && <img className="badge-photo" src={photo} alt="Badge photo" />}<div className="badge-type">{badge.type}</div><div className="badge-name">{badge.name}</div><div className="badge-date">{badge.date}</div></div>}
+    {badge && <div className="badge">
+      <div className={`badge-type${badge.type.length > 10 ? ' badge-type-long' : ''}`}>{badge.type}</div>
+      <div className={`badge-name${badge.name.length > 24 ? ' badge-name-long' : ''}`}>{badge.name}</div>
+      <div className="badge-details">
+        <div className="badge-info">
+          <div className="badge-date">{badge.date.slice(5, 7)}/{badge.date.slice(8, 10)}/{badge.date.slice(0, 4)}</div>
+          <img className="badge-logo" src={logo} alt="Evoke Behavioral Health" />
+        </div>
+        {photo && <img className="badge-photo" src={photo} alt="Badge photo" />}
+      </div>
+    </div>}
   </>;
 }
