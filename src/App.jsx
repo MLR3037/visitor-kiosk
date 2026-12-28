@@ -181,7 +181,7 @@ export default function App({ api, onSwitchAccount }) {
 
   return <>
     <main className="card screen">
-      <header><span className="brand">EVOKE</span><h1>{titles[page]}</h1></header>
+      <header><img className="brand-logo" src={logo} alt="Evoke Behavioral Health" /><h1>{titles[page]}</h1></header>
       {page === 'home' && <><p>Please choose how you are visiting today.</p><div className="actions">
         <button onClick={() => go('provider')}>Outside provider</button>
         <button onClick={() => go('visitor')}>Visitor</button>

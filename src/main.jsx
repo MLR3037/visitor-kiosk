@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { InteractionRequiredAuthError, PublicClientApplication } from '@azure/msal-browser';
 import { createFlowApi, validateFlowUrls } from './flowApi.js';
 import App from './App.jsx';
+import logo from './assets/evoke-logo.png';
 import './style.css';
 
 const { VITE_TENANT_ID, VITE_CLIENT_ID } = import.meta.env;
@@ -36,7 +37,7 @@ if (!configured) {
     if (response?.account) msal.setActiveAccount(response.account);
     const account = msal.getActiveAccount() || msal.getAllAccounts()[0];
     if (!account) {
-      root.render(<main className="card"><h1>Evoke Visitor Check-In</h1><p>A staff member must sign in to prepare this iPad.</p><button onClick={() => msal.loginRedirect({ scopes }).catch(showError)}>Staff sign in</button></main>);
+      root.render(<main className="card"><header><img className="brand-logo" src={logo} alt="Evoke Behavioral Health" /><h1>Evoke Visitor Check-In</h1></header><p>A staff member must sign in to prepare this iPad.</p><button onClick={() => msal.loginRedirect({ scopes }).catch(showError)}>Staff sign in</button></main>);
       return;
     }
 
