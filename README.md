@@ -132,9 +132,11 @@ Camera access requires HTTPS (or localhost during development). Verify permissio
 capture, retake, camera-denied behavior, badge photo layout and clearing. Confirm
 the Brother QL-820NWBc AirPrint queue, actual badge stock and dimensions, and
 printing retry. The badge layout targets the 62 mm DK-2251 continuous roll.
-For the 62 × 100 mm paper setting, use landscape orientation and check that
-the entire badge fits on one page in the iPad preview before printing. If the
-preview adds browser headers and footers, turn them off if available. Verify
+The badge prints on a portrait 62 × 100 mm page; the layout rotates the badge
+90° so it reads along the label's length, and staff should not need to change
+orientation. Check that the entire badge fits on one page in the iPad preview
+before printing, and that it isn't upside down. If the preview adds browser
+headers and footers, turn them off if available. Verify
 the layout, scaling and black-and-white output on the actual iPad and printer.
 Review your organization's notice and consent requirements.
 
