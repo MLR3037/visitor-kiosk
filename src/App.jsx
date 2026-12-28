@@ -226,7 +226,7 @@ export default function App({ api, onSwitchAccount }) {
       <div className={`badge-type${badge.type.length > 10 ? ' badge-type-long' : ''}`}>{badge.type}</div>
       <div className="badge-details">
         <div className="badge-info">
-          <div className={`badge-name${badge.name.length > 24 ? ' badge-name-long' : ''}`}>{badge.name}</div>
+          <div className={`badge-name${badge.name.length > 18 ? ' badge-name-long' : ''}`}>{badge.name}</div>
           <div className="badge-date">{badge.date.slice(5, 7)}/{badge.date.slice(8, 10)}/{badge.date.slice(0, 4)}</div>
           <img className="badge-logo" src={logo} alt="Evoke Behavioral Health" />
         </div>
