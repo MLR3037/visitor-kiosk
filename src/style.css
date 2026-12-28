@@ -32,14 +32,14 @@ input:focus, select:focus { border-color: #236d5c; }
 .badge { display: none; }
 @media print {
   @page { size: 62mm 100mm; margin: 0; }
-  html, body { display: block; width: 62mm; height: 100mm; min-height: 0; margin: 0; padding: 0; overflow: hidden; background: white; }
+  html, body { display: block; width: 62mm; height: 96mm; min-height: 0; margin: 0; padding: 0; overflow: hidden; background: white; }
   .screen { display: none; }
-  .badge { display: block; position: absolute; top: 0; left: 0; width: 100mm; height: 62mm; transform-origin: 0 0; transform: translateX(62mm) rotate(90deg); padding: 4mm; color: black; font-family: Arial, sans-serif; break-inside: avoid; }
-  .badge-type { color: black; border-bottom: .6mm solid black; text-align: center; font-size: 20pt; font-weight: 800; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+  .badge { display: block; position: absolute; top: 1mm; left: 0; width: 94mm; height: 62mm; transform-origin: 0 0; transform: translateX(62mm) rotate(90deg); padding: 4mm 3mm; color: black; font-family: Arial, sans-serif; break-inside: avoid; break-after: avoid; }
+  .badge-type { color: black; border-bottom: .5mm solid black; text-align: center; font-size: 16pt; font-weight: 800; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
   .badge-type-long { font-size: 14pt; }
   .badge-name { font-size: 18pt; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
   .badge-name-long { font-size: 13pt; }
-  .badge-details { display: grid; grid-template-columns: minmax(0, 1fr) 28mm; gap: 3mm; align-items: start; margin-top: 2mm; }
+  .badge-details { display: grid; grid-template-columns: minmax(0, 1fr) 28mm; gap: 3mm; align-items: start; margin-top: 1mm; }
   .badge-info { min-width: 0; }
   .badge-date { font-size: 14pt; font-weight: 700; white-space: nowrap; margin-top: 1mm; }
   .badge-logo { display: block; width: 100%; height: 14mm; object-fit: contain; object-position: left bottom; margin-top: 2mm; filter: grayscale(100%); }
