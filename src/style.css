@@ -21,7 +21,7 @@ input, select { width: 100%; min-height: 3.2rem; border: 1px solid #879c96; bord
 .photo-preview { width: min(100%, 16rem); aspect-ratio: 4 / 3; object-fit: cover; border-radius: .5rem; background: #edf4f3; }
 .badge { display: none; }
 @media print {
-  @page { margin: 0; }
+  @page { size: 100mm 62mm; margin: 0; }
   body { display: block; min-height: 0; padding: 0; background: white; }
   .screen { display: none; }
   .badge { display: block; width: 100%; max-width: 100mm; margin: 0 auto; padding: 4mm; color: black; font-family: Arial, sans-serif; break-inside: avoid; }
