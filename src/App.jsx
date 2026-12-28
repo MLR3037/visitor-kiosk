@@ -1,7 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import logo from './assets/evoke-logo.png';
+import { ditherPhoto } from './ditherPhoto.js';
 
 const reasons = ['Tour', 'Interview', 'Observation', 'Meeting', 'Maintenance', 'Other'];
+
+// 36 x 44 mm photo at the label printer's 300 dpi
+const PHOTO_WIDTH_PX = Math.round(36 / 25.4 * 300);
+const PHOTO_HEIGHT_PX = Math.round(44 / 25.4 * 300);
+
+function BadgePhoto({ photo, onReady }) {
+  const [source, setSource] = useState(null);
+  const [dithered, setDithered] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setSource(null);
+    ditherPhoto(photo, { width: PHOTO_WIDTH_PX, height: PHOTO_HEIGHT_PX })
+      .then(url => {
+        if (cancelled) return;
+        setDithered(true);
+        setSource(url);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setDithered(false);
+        setSource(photo);
+      });
+    return () => { cancelled = true; };
+  }, [photo]);
+
+  if (!source) return null;
+  return <img className={`badge-photo${dithered ? ' badge-photo-dithered' : ''}`} src={source} alt="Badge photo" onLoad={onReady} />;
+}
 
 function Field({ label, name, type = 'text', autoComplete = 'off', maxLength = 120, ...props }) {
   return <label>{label}<input name={name} type={type} autoComplete={autoComplete} maxLength={maxLength} required {...props} /></label>;
@@ -70,7 +100,7 @@ function PhotoCapture({ photo, onPhoto, busy }) {
       return;
     }
     const canvas = document.createElement('canvas');
-    const scale = Math.min(1, 480 / Math.max(video.current.videoWidth, video.current.videoHeight));
+    const scale = Math.min(1, 1024 / Math.max(video.current.videoWidth, video.current.videoHeight));
     canvas.width = Math.round(video.current.videoWidth * scale);
     canvas.height = Math.round(video.current.videoHeight * scale);
     const context = canvas.getContext('2d');
@@ -102,6 +132,7 @@ export default function App({ api, onSwitchAccount }) {
   const [error, setError] = useState('');
   const [badge, setBadge] = useState(null);
   const [photo, setPhoto] = useState(null);
+  const [photoReady, setPhotoReady] = useState(false);
   const [notice, setNotice] = useState('');
   const request = useRef(null);
 
@@ -110,6 +141,7 @@ export default function App({ api, onSwitchAccount }) {
     setNotice('');
     setBadge(null);
     setPhoto(null);
+    setPhotoReady(false);
     request.current = null;
     setPage(next);
   }
@@ -218,7 +250,7 @@ export default function App({ api, onSwitchAccount }) {
         <button disabled={busy || !photo}>{busy ? 'Please wait…' : 'Check in'}</button>
       </form>}
       {page === 'visitor-checkout' && <form onSubmit={e => submit(e, 'visitor-checkout')}><NameFields /><button disabled={busy}>{busy ? 'Please wait…' : 'Check out'}</button></form>}
-      {page === 'badge' && badge && <><p>Thank you. Please print your badge and wear it while visiting.</p><div className="actions"><button onClick={() => window.print()}>Print badge</button><button className="secondary" onClick={() => go('home')}>Done</button></div><p>If printing fails, ask the front desk. Your check-in is saved.</p></>}
+      {page === 'badge' && badge && <><p>Thank you. Please print your badge and wear it while visiting.</p><div className="actions"><button onClick={() => window.print()} disabled={!photoReady}>{photoReady ? 'Print badge' : 'Preparing badge…'}</button><button className="secondary" onClick={() => go('home')}>Done</button></div><p>If printing fails, ask the front desk. Your check-in is saved.</p></>}
       {page === 'done' && <><p>You have checked out.</p><button onClick={() => go('home')}>Done</button></>}
       {page !== 'home' && page !== 'badge' && page !== 'done' && <button className="back" disabled={busy} onClick={() => go('home')}>Cancel and return to welcome</button>}
     </main>
@@ -230,7 +262,7 @@ export default function App({ api, onSwitchAccount }) {
           <div className="badge-date">{badge.date.slice(5, 7)}/{badge.date.slice(8, 10)}/{badge.date.slice(0, 4)}</div>
           <img className="badge-logo" src={logo} alt="Evoke Behavioral Health" />
         </div>
-        {photo && <img className="badge-photo" src={photo} alt="Badge photo" />}
+        {photo && <BadgePhoto photo={photo} onReady={() => setPhotoReady(true)} />}
       </div>
     </div>}
   </>;
